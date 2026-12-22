@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#672b48">
+  <title>Campus Canteen | Interactive JS Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home"><span class="brand-icon" aria-hidden="true">C</span><span>Campus Canteen<small>INTERACTIVE JS LAB</small></span></a>
+    <button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="navigation">Menu</button>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#variables">Variables &amp; Scope</a>
+      <a href="#functions">Functions</a>
+      <a href="#events">Events</a>
+      <a href="#triggers">Event Triggers</a>
+      <a href="#popups">Popup Boxes</a>
+      <a href="#menu">Food Menu &amp; Cart</a>
+    </nav>
+  </header>
+  <main>
+    <section id="home" class="hero">
+      <div>
+        <p>Web Technology - Lab 03</p>
+        <h1>Campus Canteen</h1>
+        <p>Welcome to Campus Canteen. You can try JavaScript examples and order food from the menu below.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#menu">Food Menu</a>
+          <a class="button ghost" href="#variables">JavaScript Examples</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img class="hero-photo" src="food-hero.jpg" alt="Food bowl with vegetables and grilled tofu">
+      </div>
+    </section>
+    <div class="content">
+      <div class="section-intro"><h2>JavaScript Concepts</h2><p>Use the buttons below to try each JavaScript concept. The results appear on the page and in the console.</p></div>
+      <section id="variables" class="module">
+        <div class="module-heading"><span class="number">01</span><div><h3>Variables &amp; Scope</h3></div></div>
+        <p>A variable stores a value. We use var, let and const to declare variables. Scope tells us where we can use a variable.</p>
+        <div class="split"><div><div class="table-wrap"><table><thead><tr><th>Declaration</th><th>Reassign</th><th>Redeclare in same scope</th></tr></thead><tbody><tr><td>var</td><td>Yes</td><td>Usually yes</td></tr><tr><td>let</td><td>Yes</td><td>No</td></tr><tr><td>const</td><td>No</td><td>No</td></tr></tbody></table></div>
+        <pre><code>var canteenName = "Campus Canteen";
+let cartItems = 5;
+const gstRate = 5;
+// Inner functions can read outer variables.</code></pre><button class="button dark" id="scope-btn">Explore Variable Scope</button></div>
+        <div class="console"><div class="console-title"><span class="console-dot"></span> Scope output</div>
+          <pre id="scope-output" aria-live="polite">Click Explore Variable Scope to see the output here.</pre></div></div>
+      </section>
+      <section id="functions" class="module">
+        <div class="module-heading"><span class="number">02</span><div><h3>Functions</h3></div></div>
+        <p>A function is a block of code used to perform a task. Click the buttons to see examples of different functions.</p>
+        <div class="split"><div><div class="controls"><button data-function="declaration">Function Declaration</button>
+          <button data-function="expression">Function Expression</button>
+          <button data-function="arrow">Arrow Function</button>
+          <button data-function="anonymous">Anonymous Function</button>
+          <button data-function="iife">IIFE</button>
+          <button data-function="parameters">With Parameters</button>
+          <button data-function="no-parameters">Without Parameters</button>
+          <button data-function="no-return">Without Return</button></div>
+        <pre><code>function subtotal(price, quantity) {
+  return price * quantity;
+}
+const gst = function(amount) {
+  return amount * 0.05;
+};
+const discount = amount =&gt; amount * 0.10;</code></pre></div>
+        <div class="console"><div class="console-title"><span class="console-dot"></span> Function output</div>
+          <pre id="function-output" aria-live="polite">Click a function button to see the result.</pre></div></div>
+      </section>
+      <section id="events" class="module">
+        <div class="module-heading"><span class="number">03</span><div><h3>Events</h3></div></div>
+        <p>Events happen when we click a button, type in a field or scroll the page. Try the examples below and check the event log.</p>
+        <div class="split"><div><div class="event-pad" id="mouse-pad" tabindex="0">Click, double-click or move your pointer here</div>
+        <div class="controls"><button id="mouse-test">Test Mouse Events</button>
+          <button id="keyboard-test">Keyboard Events</button>
+          <button id="form-test">Form Events</button></div>
+        <label>Search food <input id="event-search" placeholder="Type a food name"></label><p id="search-results" class="hint" aria-live="polite"></p>
+        <form id="event-form" class="mini-form"><label>Customer name <input id="event-name" placeholder="Focus, type, then leave" required></label><button type="submit">Test submit</button></form>
+        <label>Sample quantity <select id="event-quantity"><option>1</option><option>2</option><option>3</option></select></label></div>
+        <div class="console"><div class="console-title"><span class="console-dot"></span> Event log <button id="clear-log" class="small-button">Clear</button></div>
+          <pre id="event-output" aria-live="polite">Event results will appear here.</pre></div></div>
+      </section>
+      <section id="triggers" class="module">
+        <div class="module-heading"><span class="number">04</span><div><h3>Event Triggers</h3></div></div>
+        <p>We can run a function when an event happens. These buttons show inline events, DOM properties and event listeners.</p>
+        <div class="split"><div><div class="controls">
+        <button onclick="inlineMessage()">Inline Event</button>
+          <button id="property-btn">DOM Property</button>
+          <button id="listener-btn">Add Listener</button>
+          <button id="remove-listener">Remove Event Listener</button>
+          <button id="restore-listener">Restore Listener</button>
+          <button id="trigger-btn">Trigger Event</button>
+          <button id="auto-add">Auto Add to Cart</button>
+          <button id="generate-event">Generate Custom Event</button></div>
+        <pre><code>button.addEventListener("click", handler);
+button.removeEventListener("click", handler);
+button.click();
+cart.dispatchEvent(new CustomEvent("itemAdded", {
+  detail: { item: "Fresh Juice" }
+}));</code></pre></div>
+        <div class="console"><div class="console-title"><span class="console-dot"></span> Trigger output</div>
+          <pre id="trigger-output" aria-live="polite">Click a button to test an event.</pre></div></div>
+        <button id="trigger-target" hidden>Trigger target</button>
+      </section>
+      <section id="popups" class="module">
+        <div class="module-heading"><span class="number">05</span><div><h3>Popup Boxes</h3></div></div>
+        <p>An alert shows a message. A confirm box asks for permission. A prompt box lets the user enter a value.</p>
+        <div class="split"><div class="controls"><button id="alert-btn">Alert Box</button>
+          <button id="confirm-btn">Confirm Order</button>
+          <button id="prompt-btn">Enter Customer Name</button></div><div class="console"><div class="console-title"><span class="console-dot"></span> Popup result</div>
+          <pre id="popup-output" aria-live="polite">Select a popup button to continue.</pre></div></div>
+      </section>
+      <section id="menu" class="menu-section">
+        <h2>Food Menu &amp; Shopping Cart</h2><p>Select food items, change their quantities and check the bill before placing an order.</p>
+        <label class="menu-search">Search the menu <input id="menu-search" type="search" placeholder="Search food items"></label>
+        <div class="menu-layout"><div id="food-menu" class="food-grid"></div>
+          <aside id="cart" class="cart"><div class="cart-header"><h3>Your cart</h3><span id="cart-count" class="count">0 items</span></div>
+          <div id="cart-items"></div>
+          <label class="discount-option"><input type="checkbox" id="discount-check"> Apply 10% student discount</label>
+          <div class="bill"><div><span>Subtotal</span><strong id="subtotal">₹0</strong></div><div><span>Discount</span><strong id="discount">₹0</strong></div><div><span>GST (5%)</span><strong id="gst">₹0</strong></div><div class="total"><span>Final bill</span><strong id="total">₹0</strong></div></div>
+          <button id="place-order" class="button primary wide">Place order</button><p id="order-status" class="hint" role="status">Demo orders stay on this page.</p></aside>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer>Campus Canteen - WT Lab Task 03</footer>
+</body>
+</html>
+
+
