@@ -407,4 +407,22 @@ byId("navigation").querySelectorAll("a").forEach((link) => {
 });
 renderMenu();
 renderCart();
+// LIBRARY 1: Typewriter.js
 
+if (typeof Typewriter !== "undefined") {
+  new Typewriter("#typewriter", {
+    strings: [
+      "Welcome to Campus Canteen!",
+      "Order Your Favourite Food!",
+      "Fresh Food, Happy Campus!"
+    ],
+    autoStart: true,
+    loop: true,
+    delay: 60,
+    deleteSpeed: 35,
+    pauseFor: 1800
+  });
+} else {
+  document.getElementById("typewriter").textContent =
+    "Welcome to Campus Canteen!";
+}

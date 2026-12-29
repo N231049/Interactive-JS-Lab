@@ -476,3 +476,16 @@ footer {
     padding: 14px;
   }
 }
+#typewriter {
+  font-size: 24px;
+  font-weight: bold;
+  color: #ffc4dc;
+  min-height: 40px;
+  margin: 8px 0;
+}
+
+@media (max-width: 600px) {
+  #typewriter {
+    font-size: 18px;
+  }
+}
