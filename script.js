@@ -301,6 +301,9 @@ function renderMenu() {
     info.append(title, note, bottom);
     card.append(art, info);
     menu.append(card);
+    if (window.VanillaTilt) {
+  VanillaTilt.init(card, { max: 10, speed: 400 });
+}
   });
 }
 function addToCart(id) {
